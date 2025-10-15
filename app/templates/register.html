@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Register</title>
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login_register.css') }}">
+{% endblock %}
+
+{% block content %}
+<form action="{{url_for('auth.register')}}" method="post">
+    <input type="text" name="name" class="input-text">
+    <input type="text" name="email" class="input-text">
+    <input type="text" name="password" class="input-text">
+    <button class="button">Отправить</button>
+</form>
+<a href="{{url_for('auth.login')}}"><button class="button">Авторизация</button></a>
+{% endblock %}

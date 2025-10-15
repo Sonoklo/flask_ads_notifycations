@@ -1,0 +1,9 @@
+.banner{
+    width: 200px;
+    height: 150px;
+}
+
+.ad_notify{
+    border: 3px groove rgb(45, 45, 45);
+    border-radius: 15px;
+}

@@ -1,0 +1,34 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block css %}{% endblock %}
+    {% block title %}{% endblock %}
+</head>
+<body>
+    <header>
+        {% if request.endpoint in ['main.main', 'profile.profile'] %}
+            {% if current_user.is_authenticated %}
+                <h4>{{ current_user.name }}</h4> 
+                <a href="{{url_for('auth.logout')}}"><button>Выйти</button></a>
+            {% else %}
+                <a href="{{url_for('auth.login')}}"><button>Авторизоваться</button></a>
+            {% endif %}
+        {% endif %}
+    </header>
+    <main>
+        {% block flashed %}
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <ul>
+                        {% for msg in messages %}
+                            <li>{{ msg }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+        {% endblock %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

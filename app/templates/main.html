@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Рекламные объявления</title>
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+{% endblock %}
+
+{% block content %}
+<ul>
+    {% for ad_notify in ads_notify %}
+        <li class="ad_notify"><img class="banner" src="{{url_for('static', filename='images/' + ad_notify.link_img) }}" alt="banner"><h4>{{ ad_notify.title }}</h4><p><h5>{{ ad_notify.desc }}</h5></p><p><h6>{{ ad_notify.date_create }}</h6></p></li>
+    {% endfor %}
+</ul>
+{% endblock %}

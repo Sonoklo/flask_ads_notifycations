@@ -1,0 +1,19 @@
+.banner{
+    width: 200px;
+    height: 150px;
+}
+
+.ad_notify{
+    border: 3px groove rgb(45, 45, 45);
+    border-radius: 15px;
+}
+
+.button{
+    border: 3px solid rgb(213, 212, 212);
+    border-radius: 10px;
+}
+
+.input-text{
+    border: 3px solid rgb(211, 211, 211);
+    border-radius: 10px;
+}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Profile</title>
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+{% endblock %}
+
+{% block content %} 
+    <h2>Создания рекламного обьявления</h2>
+    <form action="{{url_for('ad.create_ad')}}" method="post" enctype="multipart/form-data">
+        <h3>Оглавления</h3>
+        <input type="text" name="title" class="input-text">
+        <h3>Описания</h3>
+        <input type="text" name="desc" class="input-text">
+        <input type="file" name="photo" accept="image/">
+        <button class="button">Добавить</button>
+
+    </form>
+    <div>
+        <details>
+            <summary>Рекламные объявлений</summary>
+            <ul>
+                {% for ad_notify in ads_notify %}
+                    
+                    <li class="ad_notify">
+                        <img class="banner" src="{{url_for('static', filename='images/' + ad_notify.link_img) }}" alt="banner">
+                        {% if redigiren == "None" %}
+                            <h4>{{ ad_notify.title }}</h4>
+                        {% else %}
+                            {% if ad_notify.id == redigiren %}
+                                <form action="{{ url_for('ad.ad_edit', slug=ad_notify.id) }}" method="post">
+                                    <input name="redigiren" class="input-text" type="text" value="{{ ad_notify.title }}">
+                                    <button class="button" type="submit">Сохранить</button>
+                                </form>
+                            {% endif %}
+                        {% endif %}
+
+                        <p><h5>{{ ad_notify.desc }}</h5></p>
+                        <p><h6>{{ ad_notify.date_create }}</h6></p>
+                        <a href="{{ url_for('ad.delete_post', slug=ad_notify.id) }}"><button class="button">Удалить</button></a>
+                        <a href="{{ url_for('ad.ad_edit', slug=ad_notify.id) }}"><button class="button">Редактировать</button></a>
+
+                    </li>
+                {% endfor %}
+            </ul>
+        </details>
+    </div>
+{% endblock %}
